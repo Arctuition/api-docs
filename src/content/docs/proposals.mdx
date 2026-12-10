@@ -182,7 +182,7 @@ Each item in the response array is a `Proposal` object with the following fields
 
 The ArcSite app saves a proposal to the cloud while the user edits it. Until it is first sent to the customer or signed, such a draft is not returned by Query Proposals or Get Proposal by ID, and no webhook is sent for it.
 
-Each option of such a proposal has its own drawing, which belongs to the proposal rather than to the project. The drawing endpoints do not return it: a request with its `drawing_id` or `drawing_version_id` returns 404. Read the line items of the approved option from `approved_option.line_items` instead.
+Each option of such a proposal has its own drawing, which belongs to the proposal rather than to the project. It is not listed among the project's files, but once the proposal is sent the drawing endpoints return it by its `drawing_id` and `drawing_version_id`. It is named after the option, has a single version and no PDF (`pdf_url` is empty). Its line items leave out the add-ons the customer selects: read those of the approved option from `approved_option.line_items`.
 
 :::note
 The status field is an enum with the following values:

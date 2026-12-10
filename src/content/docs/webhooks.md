@@ -330,7 +330,7 @@ The returned `url` will expire 24 hours after ArcSite generates the payload. It'
 `proposal.sent` Triggered when a proposal is sent to customer.
 
 :::note
-A proposal option is associated with a specific drawing version in Arcsite. If you need to get the line items data of the specified drawing version, you can use the `drawing_version_id` of the option in the Get line items API. This does not work for a [proposal made in the ArcSite app](/proposals/#proposals-made-in-the-arcsite-app): its line items are in `approved_option.line_items` once it is approved.
+A proposal option is associated with a specific drawing version in Arcsite. If you need to get the line items data of the specified drawing version, you can use the `drawing_version_id` of the option in the Get line items API. For a [proposal made in the ArcSite app](/proposals/#proposals-made-in-the-arcsite-app), those line items leave out the add-ons the customer selects: the approved option's are in `approved_option.line_items` once it is approved.
 :::
 
 :::note
