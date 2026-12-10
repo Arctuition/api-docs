@@ -169,7 +169,7 @@ Each item in the response array is a `Proposal` object with the following fields
 | id                 | String    | (optional) ID of the approved option, only for online approvals.           |
 | name               | String    | (optional) Name of the approved option, only for online approvals.         |
 | drawing_id         | String    | ID of the associated drawing resource.                                     |
-| drawing_version_id | String    | (optional) ID of the approved drawing version, only for online approvals.  |
+| drawing_version_id | String    | ID of the approved drawing version.                                        |
 | total              | Number    | (optional) Total amount of the approved option, only for online approvals. |
 | line_items         | LineItems | (optional) Line items of the approved option, priced with the add-ons the customer selected, in the same format as the [Get Proposal Line items](/product_items/#get-proposal-line-items) response. Returned by [Get Proposal by ID](#get-proposal-by-id) and in the `proposal.status_changed` and `proposal.approved` webhooks, not by Query Proposals. |
 
@@ -479,3 +479,4 @@ A change order revises a proposal that has already been approved. ArcSite create
 - Each new change order replaces the previous version. [Query Proposals](#query-proposals) returns only the latest version in each chain. Earlier versions are still available from [Get Proposal by ID](#get-proposal-by-id).
 - A change order has no `total` until it is approved. Keep the amount of the last approved version until then.
 - [Get Proposal Payments](#get-proposal-payments) for a change order includes the payments received on the earlier versions in its chain.
+- A change order is never reported as `DRAFT`. Its first [`proposal.status_changed`](/webhooks/#proposal-status-changed) event is sent when it goes to the customer, with status `PENDING`, or, if the customer signs it in person in the ArcSite app, when it is approved. Either event already includes `initial_proposal_id`. When a change order that was sent is approved, the event is sent again. If payments were already received on earlier versions in its chain, the approval event reports `PARTIALLY_PAID`, `PAID` or `OVER_PAID` instead of `APPROVED`.
