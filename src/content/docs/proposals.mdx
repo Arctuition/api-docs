@@ -651,7 +651,7 @@ data = response.json()
 | ---------- | ------ | ---------------------------------------------------------------------------------- |
 | close_note | String | (required) Why the proposal is lost, 1 to 255 characters. Returned as `close_note`. |
 
-A proposal can be marked as lost when its status is `PENDING` or `EXPIRED`. To close a proposal in any other status, [void it](#void-a-proposal). A proposal in a [change-order chain](#change-orders) can't be marked as lost: neither the change order nor the earlier versions it replaced.
+A proposal can be marked as lost when its status is `PENDING` or `EXPIRED`. Once the customer has signed or paid, [void the proposal](#void-a-proposal) instead. A proposal in a [change-order chain](#change-orders) can't be marked as lost: neither the change order nor the earlier versions it replaced.
 
 Errors: `400` for an invalid body, or when the proposal can't be marked as lost, with the reason in `message`; `404` (`Proposal not found`) when the proposal doesn't exist in your organization.
 
