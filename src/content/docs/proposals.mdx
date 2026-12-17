@@ -188,7 +188,7 @@ Each option of such a proposal has its own drawing, which belongs to the proposa
 The status field is an enum with the following values:
 
 - `DRAFT`: When a new proposal is created
-- `PENDING`: When a proposal is sent to the customer, or an expired proposal is reopened with a new expiration date
+- `PENDING`: When a proposal is sent to the customer, or an expired proposal is reopened with a new expiration date, set on its own or when sending it again
 - `ESIGNED_BY_CLIENT`: When the customer has e-signed the proposal and it is waiting for the sales representative to counter-sign
 - `APPROVED`: When a proposal is approved or e-signed (including approvals captured in the app)
 - `PARTIALLY_PAID`: When an approved proposal has received part of its payment
@@ -473,7 +473,7 @@ Subtract `refunded_amount` and `canceled_amount` from `paid_amount` to get the a
 
 ## Update a Proposal
 
-Changes a proposal's expiration time, the same as Adjust Expiration Date in ArcSite. Setting a future time on an `EXPIRED` proposal reopens it as `PENDING`, so the customer can view and sign it again. Reopening sends a [`proposal.status_changed`](/webhooks/#proposal-status-changed) webhook, whether the new time is set through the API or with Adjust Expiration Date in ArcSite. Changing the expiration time of a `PENDING` proposal sends no webhook.
+Changes a proposal's expiration time, the same as Adjust Expiration Date in ArcSite. Setting a future time on an `EXPIRED` proposal reopens it as `PENDING`, so the customer can view and sign it again. Reopening sends a [`proposal.status_changed`](/webhooks/#proposal-status-changed) webhook, whether the new time is set through the API or with Adjust Expiration Date in ArcSite. Sending an expired proposal to the customer again in ArcSite with a new expiration date also reopens it and sends the webhook. Changing the expiration time of a `PENDING` proposal sends no webhook.
 
 The response is the proposal, in the same format as [Get Proposal by ID](#get-proposal-by-id).
 
