@@ -473,7 +473,7 @@ Subtract `refunded_amount` and `canceled_amount` from `paid_amount` to get the a
 
 ## Update a Proposal
 
-Changes a proposal's expiration time, the same as Adjust Expiration Date in ArcSite. Setting a future time on an `EXPIRED` proposal reopens it as `PENDING`, so the customer can view and sign it again. No [`proposal.status_changed`](/webhooks/#proposal-status-changed) webhook is sent for that change, the same as when it is reopened in ArcSite.
+Changes a proposal's expiration time, the same as Adjust Expiration Date in ArcSite. Setting a future time on an `EXPIRED` proposal reopens it as `PENDING`, so the customer can view and sign it again. Reopening sends a [`proposal.status_changed`](/webhooks/#proposal-status-changed) webhook, whether the new time is set through the API or with Adjust Expiration Date in ArcSite. Changing the expiration time of a `PENDING` proposal sends no webhook.
 
 The response is the proposal, in the same format as [Get Proposal by ID](#get-proposal-by-id).
 
