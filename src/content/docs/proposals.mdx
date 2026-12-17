@@ -471,19 +471,19 @@ The response is an array of Payment objects with the following fields:
 
 Subtract `refunded_amount` and `canceled_amount` from `paid_amount` to get the amount applied to the proposal.
 
-## Update a Proposal
+## Adjust a Proposal's Expiration
 
 Changes a proposal's expiration time, the same as Adjust Expiration Date in ArcSite. Setting a future time on an `EXPIRED` proposal reopens it as `PENDING`, so the customer can view and sign it again. Reopening sends a [`proposal.status_changed`](/webhooks/#proposal-status-changed) webhook, whether the new time is set through the API or with Adjust Expiration Date in ArcSite. Sending an expired proposal to the customer again in ArcSite with a new expiration date also reopens it and sends the webhook. Changing the expiration time of a `PENDING` proposal sends no webhook.
 
 The response is the proposal, in the same format as [Get Proposal by ID](#get-proposal-by-id).
 
-`PATCH https://api.arcsite.com/v1/proposals/<proposal_id>`
+`POST https://api.arcsite.com/v1/proposals/<proposal_id>/adjust_expiration`
 
 <Tabs syncKey="lang">
 <TabItem label="cURL">
 
 ```shell
-curl -X PATCH "https://api.arcsite.com/v1/proposals/<proposal_id>" \
+curl -X POST "https://api.arcsite.com/v1/proposals/<proposal_id>/adjust_expiration" \
   -H "Authorization: Bearer your_api_token_here" \
   -H "Content-Type: application/json" \
   -d '{"expires_at": "2027-01-15T23:59:59-06:00"}'
@@ -493,8 +493,8 @@ curl -X PATCH "https://api.arcsite.com/v1/proposals/<proposal_id>" \
 <TabItem label="JavaScript">
 
 ```js
-const response = await fetch("https://api.arcsite.com/v1/proposals/<proposal_id>", {
-  method: "PATCH",
+const response = await fetch("https://api.arcsite.com/v1/proposals/<proposal_id>/adjust_expiration", {
+  method: "POST",
   headers: {
     Authorization: "Bearer your_api_token_here",
     "Content-Type": "application/json",
@@ -510,8 +510,8 @@ const data = await response.json();
 ```python
 import requests
 
-response = requests.patch(
-    "https://api.arcsite.com/v1/proposals/<proposal_id>",
+response = requests.post(
+    "https://api.arcsite.com/v1/proposals/<proposal_id>/adjust_expiration",
     headers={"Authorization": "Bearer your_api_token_here"},
     json={"expires_at": "2027-01-15T23:59:59-06:00"},
 )
