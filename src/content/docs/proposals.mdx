@@ -564,7 +564,7 @@ Errors: `400` for an invalid body (for example, a time without a UTC offset), or
 
 ## Void a Proposal
 
-Marks a proposal as void with a note, the same as Mark as Void in ArcSite. The customer loses access to the proposal and its invoices, and this can't be undone. Payments already received are not refunded or canceled: process any refund with your customer separately.
+Marks a proposal as void with a note, the same as Mark as Void in ArcSite. The customer loses access to the proposal and its invoices, and this can't be undone. A proposal that has a payment on it can't be voided through the API: void it in ArcSite instead, where the user is warned that its payments are not refunded or canceled.
 
 The response is the proposal, in the same format as [Get Proposal by ID](#get-proposal-by-id). A [`proposal.status_changed`](/webhooks/#proposal-status-changed) webhook is sent. Voiding a proposal that is already `VOID` returns it unchanged: the note is kept and no webhook is sent.
 
@@ -650,7 +650,7 @@ data = response.json()
 | ---------- | ------ | ------------------------------------------------------------------------------------ |
 | close_note | String | (required) Why the proposal is voided, 1 to 255 characters. Returned as `close_note`. |
 
-A proposal can be voided when its status is `PENDING`, `EXPIRED`, `ESIGNED_BY_CLIENT`, `APPROVED`, `PARTIALLY_PAID` or `PAID`. A proposal in a [change-order chain](#change-orders) can't be voided: neither the change order nor the earlier versions it replaced.
+A proposal can be voided when its status is `PENDING`, `EXPIRED`, `ESIGNED_BY_CLIENT` or `APPROVED` and no payment has been made on it. A payment that is still processing, such as an ACH transfer that hasn't cleared, counts: the proposal stays `APPROVED` until the payment clears, but it can't be voided. A proposal in a [change-order chain](#change-orders) can't be voided: neither the change order nor the earlier versions it replaced.
 
 Errors: `400` for an invalid body, or when the proposal can't be voided, with the reason in `message`; `404` (`Proposal not found`) when the proposal doesn't exist in your organization.
 
