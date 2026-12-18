@@ -207,7 +207,7 @@ The `pdf_url` field is typically a time-limited URL for 24 hours. You should dow
 
 ## Get Proposal by ID
 
-Returns one proposal by proposal ID. Returns `404` (`Proposal not found`) if the proposal doesn't exist in your organization. The response uses the same base `Proposal` fields as [Query Proposals](#query-proposals). For online proposals, the response also includes `proposal_options`, which can be used to link unsold proposals to the drawing versions they were generated from.
+Returns one proposal by proposal ID. Returns `404` (`Proposal not found`) if the proposal doesn't exist in your organization. The response uses the same base `Proposal` fields as [Query Proposals](#query-proposals), plus the dates when the proposal was created, last emailed, approved, voided or marked as lost, and its expiration date. For online proposals, the response also includes `proposal_options`, which can be used to link unsold proposals to the drawing versions they were generated from.
 
 `GET https://api.arcsite.com/v1/proposals/<proposal_id>`
 
@@ -247,7 +247,7 @@ data = response.json()
 </TabItem>
 </Tabs>
 
-```json title="Response" collapse={17-28}
+```json title="Response" collapse={19-26}
 {
   "proposal_id": "123",
   "project_id": "456",
@@ -259,6 +259,12 @@ data = response.json()
   "customer_email": "jane@example.com",
   "document_number": "PROP-2024-001",
   "template_id": "36029621652695041",
+  "created_at": "2025-11-03T15:42:10.000000Z",
+  "last_sent_at": "2025-11-04T09:12:30.000000Z",
+  "expires_at": "2025-12-03T15:42:10.000000Z",
+  "approved_at": null,
+  "voided_at": null,
+  "lost_at": null,
   "proposal_options": [
     {
       "id": "789",
@@ -286,7 +292,18 @@ data = response.json()
 
 ### Response Schema
 
-The response is a `Proposal` object with the fields documented in the [Proposal](#proposal) schema. Online proposals also include the following field:
+The response is a `Proposal` object with the fields documented in the [Proposal](#proposal) schema, plus the following dates. Each date is in ISO 8601 format in UTC (e.g. `2025-01-16T04:19:23.000000Z`), or `null` when it doesn't apply. Query Proposals and webhooks don't return these dates.
+
+| Parameter    | Type           | Description                                                                                                                                                                                                   |
+| ------------ | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| created_at   | String         | When the proposal was created                                                                                                                                                                                 |
+| last_sent_at | String \| null | When the proposal was last emailed to the customer. Each email send, including a resend, updates it. `null` if the proposal was never emailed, for example when it was only sent by text or signed in person. |
+| expires_at   | String \| null | The expiration date set on the proposal. `null` if the proposal never expires.                                                                                                                                |
+| approved_at  | String \| null | When the proposal became `APPROVED`. It stays set after payments are received and if the proposal is voided later.                                                                                            |
+| voided_at    | String \| null | When the proposal was marked as void. `null` unless the status is `VOID`.                                                                                                                                     |
+| lost_at      | String \| null | When the proposal was marked as lost. `null` unless the status is `LOST`.                                                                                                                                     |
+
+Online proposals also include the following field:
 
 | Parameter        | Type                 | Description                                                                                     |
 | ---------------- | -------------------- | ----------------------------------------------------------------------------------------------- |
