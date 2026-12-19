@@ -309,7 +309,7 @@ When `include_short_link` is `true`, the response also includes the following fi
 | total              | Number | Total amount for this proposal option                    |
 | pdf_url            | String | Time-limited URL of the proposal option PDF file         |
 
-A proposal signed or approved on device in the ArcSite app has exactly one option: the drawing version it was signed or approved from. That option has no `id`, its `name` is the drawing's name, and its `pdf_url` is the same PDF as the proposal's top-level `pdf_url`.
+A proposal signed or approved on device in the ArcSite app has exactly one option: the drawing version it was signed or approved from. That option has no `id`, its `name` is the drawing's name, and its `pdf_url` is the signed or approved PDF, the same file as the proposal's top-level `pdf_url`. The option keeps its `pdf_url` after the proposal is voided, when the top-level `pdf_url` is no longer returned.
 
 :::note
 For pending or draft online proposals, the top-level `approved_option` and `pdf_url` fields are not returned. Use `proposal_options` to access the drawing IDs and option PDF URLs.
