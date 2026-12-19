@@ -207,7 +207,7 @@ The `pdf_url` field is typically a time-limited URL for 24 hours. You should dow
 
 ## Get Proposal by ID
 
-Returns one proposal by proposal ID. Returns `404` (`Proposal not found`) if the proposal doesn't exist in your organization. The response uses the same base `Proposal` fields as [Query Proposals](#query-proposals). For online proposals, the response also includes `proposal_options`, which can be used to link unsold proposals to the drawing versions they were generated from.
+Returns one proposal by proposal ID. Returns `404` (`Proposal not found`) if the proposal doesn't exist in your organization. The response uses the same base `Proposal` fields as [Query Proposals](#query-proposals). The response also includes `proposal_options`, which can be used to link unsold proposals to the drawing versions they were generated from.
 
 `GET https://api.arcsite.com/v1/proposals/<proposal_id>`
 
@@ -286,11 +286,11 @@ data = response.json()
 
 ### Response Schema
 
-The response is a `Proposal` object with the fields documented in the [Proposal](#proposal) schema. Online proposals also include the following field:
+The response is a `Proposal` object with the fields documented in the [Proposal](#proposal) schema, plus the following field:
 
 | Parameter        | Type                 | Description                                                                                     |
 | ---------------- | -------------------- | ----------------------------------------------------------------------------------------------- |
-| proposal_options | List[ProposalOption] | (optional) Full list of proposal options for online proposals, including drawing and PDF details |
+| proposal_options | List[ProposalOption] | Full list of proposal options, including drawing and PDF details |
 
 When `include_short_link` is `true`, the response also includes the following field:
 
@@ -302,18 +302,20 @@ When `include_short_link` is `true`, the response also includes the following fi
 
 | Parameter          | Type   | Description                                              |
 | ------------------ | ------ | -------------------------------------------------------- |
-| id                 | String | ID of this proposal option                               |
+| id                 | String | (optional) ID of this proposal option. Not returned for a proposal signed or approved on device in the ArcSite app. |
 | name               | String | Proposal option name                                     |
 | drawing_id         | String | ID of the drawing resource used to generate this option  |
 | drawing_version_id | String | ID of the drawing version used to generate this option   |
 | total              | Number | Total amount for this proposal option                    |
 | pdf_url            | String | Time-limited URL of the proposal option PDF file         |
 
+A proposal signed or approved on device in the ArcSite app has exactly one option: the drawing version it was signed or approved from. That option has no `id`, its `name` is the drawing's name, and its `pdf_url` is the signed or approved PDF, the same file as the proposal's top-level `pdf_url`. The option keeps its `pdf_url` after the proposal is voided, when the top-level `pdf_url` is no longer returned.
+
 :::note
 For pending or draft online proposals, the top-level `approved_option` and `pdf_url` fields are not returned. Use `proposal_options` to access the drawing IDs and option PDF URLs.
 :::
 
-For an approved online proposal, match `approved_option.id` to `proposal_options[].id` to identify the approved option. Different options can share a `drawing_id`, so the drawing ID alone does not identify the approved option.
+For an approved online proposal, match `approved_option.id` to `proposal_options[].id` to identify the approved option. Different options can share a `drawing_id`, so the drawing ID alone does not identify the approved option. For a proposal signed or approved on device in the ArcSite app, the only option is the approved one.
 
 ```js
 const approvedOption = data.proposal_options.find(
