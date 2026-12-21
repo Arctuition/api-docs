@@ -397,7 +397,7 @@ The `pdf_url` expires 24 hours after ArcSite generates the payload.
 
 `proposal.status_changed` Triggered when a proposal status changes.
 
-It isn't sent for status changes caused by payments (use [`proposal.payment.received`](#proposal-payment-received)), when the customer e-signs a proposal that still needs the sales representative's signature, or when an expired proposal is reopened by setting a new expiration date.
+It isn't sent for status changes caused by payments (use [`proposal.payment.received`](#proposal-payment-received)), or when the customer e-signs a proposal that still needs the sales representative's signature.
 
 ### Proposal Status Change Webhook Payload
 
@@ -424,7 +424,7 @@ It isn't sent for status changes caused by payments (use [`proposal.payment.rece
 The status field is an enum with the following values:
 <ul>
   <li>`DRAFT`: When a new proposal is created</li>
-  <li>`PENDING`: When a proposal is sent to the customer</li>
+  <li>`PENDING`: When a proposal is sent to the customer, or an expired proposal is reopened with a new expiration date</li>
   <li>`VOID`: When a proposal is marked as void</li>
   <li>`LOST`: When a proposal is marked as lost</li>
   <li>`APPROVED`: When a proposal is approved or e-signed, online or in the app</li>
