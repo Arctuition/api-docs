@@ -417,7 +417,7 @@ It isn't sent for status changes caused by payments (use [`proposal.payment.rece
 | pdf_url              | String               | (optional) Download link to the proposal PDF file. Only present when status is APPROVED, PARTIALLY_PAID, PAID or OVER_PAID. Contains the signed version if the proposal has been signed. Expires 24 hours after ArcSite generates the payload |
 | approved_option      | [ApprovedOption](/proposals/#approvedoption) | (optional) The approved option, `line_items` included. Only present when status is APPROVED, PARTIALLY_PAID, PAID or OVER_PAID |
 | initial_proposal_id  | String               | (optional) ID of the first proposal in the change-order chain. Present on every proposal in a chain, including the original proposal, where it equals `proposal_id` |
-| proposal_options     | List[ProposalOption] | (optional) Full list of proposal options for online proposals. Included whenever proposal status changes.                                            |
+| proposal_options     | List[[ProposalOption](/proposals/#proposaloption)] | Full list of proposal options. A proposal signed or approved on device in the ArcSite app has a single option without `id`. Included whenever proposal status changes. |
 | template_id          | String \| null | The ID of the template used to create the proposal. Returns `null` when the proposal is signed in app.                           |
 
 :::note
