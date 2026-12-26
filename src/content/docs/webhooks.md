@@ -277,15 +277,16 @@ For drawing created from the user site by uploading PDF files, the `png_url` wil
 
 ### Drawing Created Webhook Payload
 
-| Parameter  | Type         | Description                                   |
-| ---------- | ------------ | --------------------------------------------- |
-| id         | String       | ID of the drawing                             |
-| project_id | String       | Project ID of the drawing                     |
-| name       | String       | Name of the drawing                           |
-| pdf_url    | String \| null | Download address of PDF format of the drawing |
-| png_url    | String       | Download address of PNG format of the drawing (empty string if there is none) |
-| dxf_url    | String \| null | Download address of DXF format of the drawing |
-| tags       | List[String] | Tags added to this drawing                    |
+| Parameter          | Type         | Description                                   |
+| ------------------ | ------------ | --------------------------------------------- |
+| id                 | String       | ID of the drawing                             |
+| drawing_version_id | String       | ID of the drawing version this event is about |
+| project_id         | String       | Project ID of the drawing                     |
+| name               | String       | Name of the drawing                           |
+| pdf_url            | String \| null | Download address of PDF format of the drawing |
+| png_url            | String       | Download address of PNG format of the drawing (empty string if there is none) |
+| dxf_url            | String \| null | Download address of DXF format of the drawing |
+| tags               | List[String] | Tags added to this drawing                    |
 
 ## Drawing Updated
 
@@ -297,15 +298,16 @@ The returned `pdf_url` or `png_url` will expire 24 hours after ArcSite generates
 
 ### Drawing Updated Webhook Payload
 
-| Parameter  | Type         | Description                                   |
-| ---------- | ------------ | --------------------------------------------- |
-| id         | String       | ID of the drawing                             |
-| project_id | String       | Project ID of the drawing                     |
-| name       | String       | Name of the drawing                           |
-| pdf_url    | String \| null | Download address of PDF format of the drawing |
-| png_url    | String       | Download address of PNG format of the drawing (empty string if there is none) |
-| dxf_url    | String \| null | Download address of DXF format of the drawing |
-| tags       | List[String] | Tags added to this drawing                    |
+| Parameter          | Type         | Description                                   |
+| ------------------ | ------------ | --------------------------------------------- |
+| id                 | String       | ID of the drawing                             |
+| drawing_version_id | String       | ID of the drawing version this event is about |
+| project_id         | String       | Project ID of the drawing                     |
+| name               | String       | Name of the drawing                           |
+| pdf_url            | String \| null | Download address of PDF format of the drawing |
+| png_url            | String       | Download address of PNG format of the drawing (empty string if there is none) |
+| dxf_url            | String \| null | Download address of DXF format of the drawing |
+| tags               | List[String] | Tags added to this drawing                    |
 
 ## Proposal PDF Signed(Deprecated)
 
