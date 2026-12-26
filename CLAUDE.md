@@ -73,7 +73,8 @@ These behaviors are wired in `astro.config.mjs` and `src/styles/custom.css`:
 ## Code review
 
 Follow [REVIEW.md](REVIEW.md) for risk tiers and review evidence. The automatic review does not
-build the site.
+build the site, and it skips PRs from forks: with write access, push the branch to
+`Arctuition/api-docs` itself.
 
 ## Gotcha
 

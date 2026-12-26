@@ -35,12 +35,15 @@ diff does any of these:
 - documents an operation that changes or deletes customer data and cannot be
   undone;
 - adds what looks like a real credential or customer record;
-- changes the deployment workflow, the custom domain or a GitHub Action that
-  receives credentials.
+- changes the deployment workflow, the custom domain, a GitHub Action that
+  receives credentials, or this list.
 
 Everything else is **standard**, including a new optional field, a new read-only
 endpoint, wording, layout and images. High-risk PRs get a deeper review, and the
 author answers every finding before merging. Neither tier blocks a merge.
+
+Draft, Dependabot and fork PRs are skipped, because GitHub gives a fork's run no
+secrets. Apply the tiers by hand to a PR from a fork.
 
 ## Evidence and proportionality
 
