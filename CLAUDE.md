@@ -70,6 +70,11 @@ These behaviors are wired in `astro.config.mjs` and `src/styles/custom.css`:
   `Arctuition/api-docs`. Work on a branch, open a PR against `upstream:master`; merge commits
   follow a `publish:` subject prefix.
 
+## Code review
+
+Follow [REVIEW.md](REVIEW.md) for risk tiers and review evidence. The automatic review does not
+build the site.
+
 ## Gotcha
 
 Keep `.gitignore` minimal (`node_modules/`, `dist/`, `.astro/`, `.DS_Store`). **Never add an
