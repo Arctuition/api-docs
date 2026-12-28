@@ -50,6 +50,7 @@ data = response.json()
 ```json title="Response"
 {
   "id": "36029621652695015",
+  "drawing_version_id": "36029621652695100",
   "project_id": "28123123123",
   "name": "Drawing_1_Pre-Survey_Proposal (1)-page_03_test-page_02",
   "pdf_url": "https://files.example.com/drawings/36029621652695015/drawing.pdf?Expires=1700000000&Signature=EXAMPLE&Key-Pair-Id=EXAMPLEKEYPAIR",
@@ -69,15 +70,16 @@ data = response.json()
 
 ### Response Schema
 
-| Name       | Type               | Description                |
-| ---------- | ------------------ | -------------------------- |
-| id         | String             | The ID of the drawing      |
-| project_id | String             | The ID of the project      |
-| name       | String             | The name of the drawing    |
-| pdf_url    | String &#124; null | The URL of the PDF file    |
-| png_url    | String             | The URL of the PNG file (an empty string `""` when there is no image, not `null`) |
-| dxf_url    | String &#124; null | The URL of the DXF file    |
-| tags       | List[String]       | Tags added to this drawing |
+| Name               | Type               | Description                |
+| ------------------ | ------------------ | -------------------------- |
+| id                 | String             | The ID of the drawing      |
+| drawing_version_id | String             | The ID of the drawing version returned: the one passed in `drawing_version_id`, or the latest version |
+| project_id         | String             | The ID of the project      |
+| name               | String             | The name of the drawing    |
+| pdf_url            | String &#124; null | The URL of the PDF file    |
+| png_url            | String             | The URL of the PNG file (an empty string `""` when there is no image, not `null`) |
+| dxf_url            | String &#124; null | The URL of the DXF file    |
+| tags               | List[String]       | Tags added to this drawing |
 
 :::note
 If the `drawing_version_id` is passed, the data of the specified version will be returned. If not, the data of the latest version will be returned by default. `name` and `tags` always show the drawing's current values.
